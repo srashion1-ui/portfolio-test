@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasia Siwosz - Career Coach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* SCOPED CSS WRAPPER */
+        #main-header-wrapper {
+            font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #111;
+            background-color: #fcfcfc;
+            line-height: 1.4;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #main-header-wrapper * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* UTILITIES */
+        #main-header-wrapper .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        #main-header-wrapper .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid #000;
+            background: transparent;
+            color: #000;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        #main-header-wrapper .btn:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        #main-header-wrapper .fixed-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #000;
+            color: #fff;
+            padding: 15px 30px;
+            z-index: 990;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        #main-header-wrapper .fixed-btn::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* HEADER */
+        #main-header-wrapper header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 30px 40px;
+            z-index: 999;
+            mix-blend-mode: difference;
+            color: #fff;
+            pointer-events: none;
+        }
+
+        #main-header-wrapper header > * {
+            pointer-events: auto;
+        }
+
+        #main-header-wrapper .logo {
+            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 1px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+        }
+
+        #main-header-wrapper .header-left {
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        #main-header-wrapper .header-left span {
+            display: block;
+        }
+
+        #main-header-wrapper nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        #main-header-wrapper nav a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* HERO */
+        #main-header-wrapper .hero {
+            padding-top: 250px;
+            padding-bottom: 150px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        #main-header-wrapper .hero-text {
+            font-size: clamp(36px, 4.5vw, 64px);
+            font-weight: 300;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: 40px;
+            text-align: left;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        /* MARQUEE TEXT */
+        #main-header-wrapper .text-scroll {
+            overflow: hidden;
+            padding: 50px 0 100px;
+        }
+
+        #main-header-wrapper .big-scroll-text {
+            font-size: clamp(80px, 12vw, 180px);
+            line-height: 0.9;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #333; 
+            white-space: nowrap;
+            opacity: 0.15; /* Faded look */
+            will-change: transform;
+        }
+
+        /* DARK SECTION TRANSITION */
+        #main-header-wrapper .dark-section {
+            background-color: #0c0c0c;
+            color: #fcfcfc;
+            padding: 150px 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #main-header-wrapper .first-climb {
+            font-size: clamp(40px, 6vw, 90px);
+            text-transform: uppercase;
+            line-height: 0.95;
+            margin-bottom: 60px;
+            max-width: 600px;
+            font-weight: 500;
+        }
+
+        #main-header-wrapper .first-climb-sub {
+            max-width: 450px;
+            font-size: 18px;
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 100px;
+        }
+
+        /* 3D ROTATING TEXT STACK */
+        #main-header-wrapper .iso-stack-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin: 100px 0;
+        }
+
+        #main-header-wrapper .iso-stack {
+            font-size: clamp(50px, 8vw, 120px);
+            font-weight: 800;
+            line-height: 0.85;
+            text-transform: uppercase;
+            transform: skewY(-10deg);
+            text-align: right;
+            color: #333;
+            cursor: default;
+        }
+        
+        #main-header-wrapper .iso-stack div {
+            transition: color 0.3s, transform 0.4s ease-out;
+            transform-origin: right center;
+        }
+        
+        #main-header-wrapper .iso-stack div.active {
+            color: #fff;
+            transform: translateX(-30px) scale(1.05);
+        }
+
+        #main-header-wrapper .trusted-text {
+            max-width: 900px;
+            font-size: clamp(24px, 3vw, 42px);
+            font-weight: 300;
+            line-height: 1.3;
+            color: #ddd;
+            margin-top: 150px;
+        }
+
+        /* SIGNS SECTION */
+        #main-header-wrapper .light-section {
+            background-color: #fcfcfc;
+            color: #111;
+            padding: 150px 0;
+        }
+
+        #main-header-wrapper .signs-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            padding: 0 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        #main-header-wrapper .signs-title {
+            font-size: clamp(40px, 5vw, 70px);
+            line-height: 1;
+            font-weight: 600;
+            position: sticky;
+            top: 150px;
+        }
+
+        #main-header-wrapper .signs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        #main-header-wrapper .sign-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            opacity: 0.2;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        #main-header-wrapper .sign-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #main-header-wrapper .bracket {
+            font-size: 80px;
+            font-weight: 100;
+            line-height: 0.8;
+            font-family: 'Playfair Display', serif;
+        }
+
+        #main-header-wrapper .sign-text {
+            font-size: 20px;
+            max-width: 500px;
+            line-height: 1.5;
+            padding-top: 10px;
+        }
+
+        /* DONT QUIT SECTION */
+        #main-header-wrapper .dont-quit-section {
+            background-color: #000;
+            color: #fff;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        #main-header-wrapper .quit-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 35vw;
+            height: 50vh;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.2);
+            opacity: 0.7;
+        }
+
+        #main-header-wrapper .quit-text {
+            position: relative;
+            font-size: clamp(100px, 15vw, 250px);
+            line-height: 0.85;
+            font-weight: 400;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            z-index: 2;
+            mix-blend-mode: exclusion;
+        }
+        
+        #main-header-wrapper .quit-text span {
+            display: block;
+        }
+        
+        /* CONVERSATION */
+        #main-header-wrapper .conversation-section {
+            padding: 150px 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #main-header-wrapper .conv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        #main-header-wrapper .conv-title {
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+
+        #main-header-wrapper .conv-content p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* RULES */
+        #main-header-wrapper .rules-section {
+            padding: 150px 40px;
+        }
+        
+        #main-header-wrapper .rules-title {
+            font-size: clamp(50px, 8vw, 100px);
+            margin-bottom: 100px;
+            line-height: 1;
+        }
+
+        #main-header-wrapper .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            border-top: 1px solid #000;
+            padding-top: 60px;
+        }
+
+        #main-header-wrapper .rule-card h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        #main-header-wrapper .rule-number {
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+        }
+
+        /* PHOTO GRID */
+        #main-header-wrapper .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 600px;
+        }
+        
+        #main-header-wrapper .photo-item {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+        
+        #main-header-wrapper .about-text-block {
+            background: #f8f8f8;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* AGAIN HOVER SECTION */
+        #main-header-wrapper .again-section {
+            background: #000;
+            color: #fff;
+            padding: 200px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        #main-header-wrapper .again-title {
+            font-size: clamp(100px, 20vw, 300px);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 80px;
+            line-height: 0.8;
+        }
+
+        #main-header-wrapper .hover-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 400px;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        #main-header-wrapper .h-question {
+            font-size: clamp(24px, 4vw, 42px);
+            color: #fff;
+            transition: all 0.4s ease;
+            cursor: default;
+            opacity: 0.2;
+            filter: blur(3px);
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        #main-header-wrapper .hover-questions:hover .h-question {
+            opacity: 0.1;
+            filter: blur(5px);
+        }
+
+        #main-header-wrapper .hover-questions .h-question:hover {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1.02);
+            font-weight: 400;
+        }
+
+        /* PROCESS */
+        #main-header-wrapper .process-section {
+            padding: 150px 40px;
+        }
+        
+        #main-header-wrapper .process-row {
+            display: flex;
+            border-top: 1px solid #ddd;
+            padding: 60px 0;
+            gap: 60px;
+        }
+        
+        #main-header-wrapper .p-num {
+            font-size: 100px;
+            font-family: 'Playfair Display', serif;
+            color: #e0e0e0;
+            flex-basis: 200px;
+            line-height: 0.8;
+        }
+        
+        #main-header-wrapper .p-content h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        #main-header-wrapper .p-content p {
+            max-width: 600px;
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        #main-header-wrapper footer {
+            background: #111;
+            color: #fff;
+            padding: 150px 40px 60px;
+        }
+
+        #main-header-wrapper .footer-cta {
+            font-size: clamp(32px, 5vw, 64px);
+            max-width: 1000px;
+            margin-bottom: 100px;
+            line-height: 1.1;
+            font-weight: 300;
+        }
+
+        #main-header-wrapper .big-logo {
+            font-size: clamp(60px, 18vw, 400px);
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-top: 150px;
+            opacity: 0.3;
+            line-height: 0.8;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        #main-header-wrapper .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            margin-top: 50px;
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            #main-header-wrapper .hero { padding-top: 180px; }
+            #main-header-wrapper .rules-grid { grid-template-columns: 1fr; }
+            #main-header-wrapper .photo-grid { grid-template-columns: 1fr; height: auto; }
+            #main-header-wrapper .photo-item { height: 400px; }
+            #main-header-wrapper .conv-grid { grid-template-columns: 1fr; }
+            #main-header-wrapper .signs-grid { grid-template-columns: 1fr; }
+            #main-header-wrapper .signs-title { position: static; margin-bottom: 60px; }
+        }
+
+        @media (max-width: 768px) {
+            #main-header-wrapper .header-left, #main-header-wrapper nav ul { display: none; }
+            #main-header-wrapper .logo { position: static; transform: none; }
+            #main-header-wrapper header { justify-content: center; }
+            #main-header-wrapper .process-row { flex-direction: column; gap: 20px; }
+            #main-header-wrapper .p-num { font-size: 60px; flex-basis: auto; }
+            #main-header-wrapper .quit-img { width: 80vw; height: 60vh; }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-header-wrapper">
+        <header>
+            <div class="header-left">
+                <span>Career Coach</span>
+                <span style="opacity: 0.5;">The 1%</span>
+            </div>
+            <div class="logo">KASIA SIWOSZ</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Coaching</a></li>
+                    <li><a href="#">About Me</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <button class="fixed-btn">Book your Consultation</button>
+
+        <main>
+            <!-- Hero -->
+            <section class="hero">
+                <div class="container">
+                    <h1 class="hero-text">
+                        I work with top performers — those who have already achieved what most only dream of, yet feel an undeniable pull toward something bigger, deeper, and more meaningful.
+                    </h1>
+                </div>
+            </section>
+
+            <!-- Marquee -->
+            <section class="text-scroll">
+                <div class="big-scroll-text" id="marquee">
+                    WHEN SUCCESS STARTS TO FEEL TOO SMALL &nbsp;&mdash;&nbsp; WHEN SUCCESS STARTS TO FEEL TOO SMALL &nbsp;&mdash;&nbsp; 
+                </div>
+            </section>
+
+            <!-- Dark Section with Stacked Text -->
+            <section class="dark-section">
+                <div class="container">
+                    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h2 class="first-climb">THE FIRST CLIMB</h2>
+                            <p class="first-climb-sub">
+                                You've built an extraordinary career and achieved what once seemed out of reach. <br><br>
+                                But lately, the drive that once felt electric has turned into something else — a quiet restlessness you can't quite name. It's not about working harder.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="iso-stack-wrapper">
+                        <div class="iso-stack" id="isoStack">
+                            <div>NOW</div>
+                            <div>IS</div>
+                            <div>TIME</div>
+                            <div>FOR</div>
+                            <div>PEACE</div>
+                            <div>PURPOSE</div>
+                            <div>POWER</div>
+                            <div>POV</div>
+                        </div>
+                    </div>
+                    
+                    <div class="trusted-text">
+                        As a trusted life coach in London, I work with founders, executives, innovators, and visionaries — high-functioning leaders who are recognized for their achievements but rarely feel truly seen for who they are.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Signs -->
+            <section class="light-section">
+                <div class="signs-grid">
+                    <div>
+                        <h2 class="signs-title">Recognising the<br>Signs You're Ready:</h2>
+                    </div>
+                    <div class="signs-list" id="signsList">
+                        <div class="sign-item">
+                            <div class="bracket">{</div>
+                            <div class="sign-text">Pushing hard but not gaining the kind of traction that matters most to you</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="bracket">{</div>
+                            <div class="sign-text">Feeling a growing gap between your achievements and your sense of fulfillment</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="bracket">{</div>
+                            <div class="sign-text">Leading teams, companies, and even families — but losing touch with your own identity in the process</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="bracket">{</div>
+                            <div class="sign-text">Making high-stakes decisions without a truly neutral sounding board</div>
+                        </div>
+                        <div class="sign-item">
+                            <div class="bracket">{</div>
+                            <div class="sign-text">Balancing relentless ambition with the longing for a life that feels rich beyond metrics and titles</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Don't Quit -->
+            <section class="dont-quit-section">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop" class="quit-img" alt="Portrait">
+                <div class="quit-text">
+                    <span>DON'T</span>
+                    <span>QUIT</span>
+                </div>
+            </section>
+
+            <!-- Conversation -->
+            <section class="conversation-section">
+                <div class="container">
+                    <div class="conv-grid">
+                        <h2 class="conv-title">THE 1%<br>CONVERSATION</h2>
+                        <div class="conv-content">
+                            <p style="font-style: italic; color: #777;">This work begins with a real, unfiltered conversation — not a sales call dressed up as "coaching".</p>
+                            <p>Most coaches will offer you a 15-minute "discovery" chat that feels rushed and transactional. I do things differently.</p>
+                            <p><strong>My consultations</strong> — whether for life coaching or online coaching — are deep, strategic conversations designed to cut through noise, uncover patterns, and create immediate clarity about what's holding you back.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rules -->
+            <section class="rules-section">
+                <div class="container">
+                    <h2 class="rules-title">The rules <br><span style="font-size: 0.4em; font-weight: normal; vertical-align: middle;">(we play by)</span></h2>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <span class="rule-number">1</span>
+                            <h3>Presence<br><span style="font-size: 0.6em; color: #777; font-weight: 400;">Over Convenience</span></h3>
+                            <p style="font-size: 15px; line-height: 1.6; color: #555;">I work with a deliberately small number of clients at any one time, meaning that when you need support, you receive it without delay or automation. Every session is in person, focused, and designed to work until clarity is reached.</p>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-number">2</span>
+                            <h3>Partnership<br><span style="font-size: 0.6em; color: #777; font-weight: 400;">Without Dependency</span></h3>
+                            <p style="font-size: 15px; line-height: 1.6; color: #555;">You will have direct access to me between sessions for the moments that matter most. My role is not to keep you in coaching forever, but to equip you with the insight, resilience, and strategy that will carry you far beyond our work together.</p>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-number">3</span>
+                            <h3>Truth<br><span style="font-size: 0.6em; color: #777; font-weight: 400;">From Experience</span></h3>
+                            <p style="font-size: 15px; line-height: 1.6; color: #555;">My background — from professional sport to investment banking, entrepreneurship, and venture capital — means I've navigated the same kinds of high-pressure transitions you're facing. I offer lived experience, not theory.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Grid -->
+            <section class="photo-grid">
+                <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=800&auto=format&fit=crop" class="photo-item" alt="Fashion">
+                <div class="photo-item about-text-block">
+                    <h2 style="font-size: 32px; margin-bottom: 20px;">I'M KASIA SIWOSZ</h2>
+                    <p style="margin-bottom: 20px; font-size: 20px; line-height: 1.4;">AND I WORK WITH LEADERS <br>who are publicly successful but privately unfulfilled.</p>
+                    <p style="font-weight: 600; font-size: 14px;">Investment Banker.<br>Entrepreneur.<br>Venture Capitalist.<br>Wife, Mother, Immigrant, Builder.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=800&auto=format&fit=crop" class="photo-item" alt="Portrait">
+            </section>
+
+            <!-- AGAIN -->
+            <section class="again-section">
+                <h2 class="again-title">AGAIN</h2>
+                <div class="hover-questions">
+                    <div class="h-question">Do you want conversations without pretence?</div>
+                    <div class="h-question">Are you craving strategy and clarity?</div>
+                    <div class="h-question">Do you feel there's more to your success than now?</div>
+                    <div class="h-question">Are you ready to challenge your own limits?</div>
+                </div>
+                <p style="margin-top: 60px; color: #888; font-style: italic;">If "yes" — this work was built for you.</p>
+            </section>
+
+            <!-- Process -->
+            <section class="process-section">
+                <div class="container">
+                    <h2 style="font-size: clamp(30px, 4vw, 50px); margin-bottom: 80px; text-transform: uppercase;">The Consultation Process</h2>
+                    
+                    <div class="process-row">
+                        <div class="p-num">01</div>
+                        <div class="p-content">
+                            <h3>You Reach Out</h3>
+                            <p>Send a message expressing your interest. I respond personally (usually same day) with available consultation times.</p>
+                        </div>
+                    </div>
+                    <div class="process-row">
+                        <div class="p-num">02</div>
+                        <div class="p-content">
+                            <h3>Pre-Consultation Preparation</h3>
+                            <p>After scheduling, I'll send a few short reflection prompts — not admin, but powerful questions to clarify what matters most. Your insights will help us get the most out of our time together.</p>
+                        </div>
+                    </div>
+                    <div class="process-row">
+                        <div class="p-num">03</div>
+                        <div class="p-content">
+                            <h3>The Consultation</h3>
+                            <p>Two-hour strategic conversation at 67 Pall Mall or via Zoom if necessary. No sales pressure. Real insight. Honest assessment of fit.</p>
+                        </div>
+                    </div>
+                     <div class="process-row">
+                        <div class="p-num">04</div>
+                        <div class="p-content">
+                            <h3>You Decide</h3>
+                            <p>If we're aligned, I'll send a tailored proposal within 24 hours outlining approach, timeline, and investment. If we're not aligned, you still walk away with actionable clarity.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <div class="container">
+                    <div class="footer-cta">
+                        One consultation can shift your perspective instantly and set in motion the changes you've been circling for far too long.
+                    </div>
+                    <a href="#" class="btn" style="border-color: #fff; color: #fff; padding: 20px 40px; font-size: 14px;">Begin the Conversation</a>
+                    
+                    <div class="big-logo">KASIA SIWOSZ</div>
+                    <div class="footer-bottom">
+                        <div>© 2024 Kasia Siwosz</div>
+                        <div>67 Pall Mall, London</div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Marquee Effect
+            const marquee = document.getElementById('marquee');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                // Move text to left
+                marquee.style.transform = `translateX(-${scrollY * 0.3}px)`;
+            });
+
+            // ISO Stack Effect (Rotating Text Logic)
+            const stackWrapper = document.querySelector('.iso-stack-wrapper');
+            const stackItems = document.querySelectorAll('#isoStack div');
+            
+            window.addEventListener('scroll', () => {
+                if(!stackWrapper) return;
+                
+                const rect = stackWrapper.getBoundingClientRect();
+                const triggerPoint = window.innerHeight * 0.7;
+                
+                // Only animate when visible/near
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    // Calculate relative scroll progress within the component
+                    // Adjust multiplier to control speed of "rotation"
+                    const offset = (window.innerHeight - rect.top) * 0.3; 
+                    const activeIndex = Math.floor(offset / 40) % stackItems.length;
+
+                    stackItems.forEach((item, i) => {
+                        // We want a cycling effect or a specific highlight effect
+                        // Let's make it so as you scroll, the "active" item moves down the stack
+                        if (i === activeIndex) {
+                            item.classList.add('active');
+                        } else {
+                            item.classList.remove('active');
+                        }
+                    });
+                }
+            });
+
+            // Fade in Signs & General Fade Ins
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.sign-item').forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
